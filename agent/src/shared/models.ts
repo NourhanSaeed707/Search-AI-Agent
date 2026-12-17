@@ -1,15 +1,16 @@
+// This file is responsible for creating and configuring an AI chat model based on provider you selected in you .env file.
 import { env } from "./env";
 import { ChatOpenAI } from "@langchain/openai";
 import { ChatGoogle } from "@langchain/google";
 import { ChatGroq } from "@langchain/groq";
-import type { BaseChatModel } from "@langchain/core/language_models/chat_models";
+import type { BaseChatModel } from "@langchain/core/language_models/chat_models"; // this import TypeScript type called BaseChatModel
 
 type ModelOpts = {
   temperature?: number;
   maxTokens?: number;
 };
 
-export function getChatModel(opts: ModelOpts = {}): BaseChatModel {
+export function getChatModel(opts: ModelOpts = {}): BaseChatModel {//BaseChatModel: This tells TypeScript that model is chat model.
   const temp = opts?.temperature ?? 0.2;
   switch (env.MODEL_PROVIDER) {
     case "gemini":
