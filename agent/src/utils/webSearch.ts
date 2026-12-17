@@ -1,6 +1,6 @@
-// search the internet tool.
-// u give it a natuaral language (user's query)
-// it returns a clean array of search hits -> WebSearchResultSchema.
+// search the internet tool, u give it a natuaral language (user's query), it returns a clean array of search hits -> WebSearchResultSchema.
+// This file responsible for searching the internet using Tavily API and returning clean, validated search results.
+// It's a tool that AI Agent can use when it needs information from the internet.
 import { env } from "../shared/env";
 import { WebSearchResultSchema, WebSearchResultsSchema } from "./schemas";
 
