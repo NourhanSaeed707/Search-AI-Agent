@@ -20,7 +20,7 @@ export async function summarize(text: string) {
         "- Keep it readable for beginners",
       ].join("\n"),
     ),
-    //Represent a message sent by user.
+    //This is actual task we want the LLM to perform.
     new HumanMessage(
       [
         "Summarize the following content for a beginner friendly audience.",
@@ -30,6 +30,7 @@ export async function summarize(text: string) {
       ].join("\n\n"),
     ),
   ]);
+  //Extract the LLM response.
   const rawModelOutput =
     typeof res.content === "string" ? res.content : String(res.content);
   const summary = normalizeSummary(rawModelOutput);
