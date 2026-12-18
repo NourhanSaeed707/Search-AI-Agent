@@ -1,13 +1,15 @@
+//This file creates a summarization tool for my AI Agent, By using openUrl to fetch an article from website. The article might be 10,000 characters. Instead of giving all that content to user, my agent send it to summarize() function.
 import { HumanMessage, SystemMessage } from "@langchain/core/messages";
 import { getChatModel } from "../shared/models";
 import { SummarizeInputSchema, SummarizeOutputSchema } from "./schemas";
 
 export async function summarize(text: string) {
   const { text: raw } = SummarizeInputSchema.parse({ text });
-  const clipped = clip(raw, 4000);
-  const model = getChatModel({ temperature: 0.2 });
-  //
+  const clipped = clip(raw, 4000); // This to have only 4000 characters from article.
+  const model = getChatModel({ temperature: 0.2 }); //Temperature controls how random or creative the model's responses can be.(0.2:Low randomness)
+  //Send message to LLM
   const res = await model.invoke([
+    //Represent instructions that tell the LLM how it should behave.
     new SystemMessage(
       [
         "You are a helpful assistant that writes short, accurate summaries.",
@@ -18,6 +20,7 @@ export async function summarize(text: string) {
         "- Keep it readable for beginners",
       ].join("\n"),
     ),
+    //Represent a message sent by user.
     new HumanMessage(
       [
         "Summarize the following content for a beginner friendly audience.",
