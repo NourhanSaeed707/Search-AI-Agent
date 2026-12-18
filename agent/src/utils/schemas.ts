@@ -8,4 +8,13 @@ export const WebSearchResultSchema = z.object({
 
 export const WebSearchResultsSchema = z.array(WebSearchResultSchema).max(10);
 //This line creates a TypeScript type automatically from your Zod schema.
-export type WebSearchResult = z.infer<typeof WebSearchResultsSchema>; 
+export type WebSearchResult = z.infer<typeof WebSearchResultsSchema>;
+
+export const OpenUrlInputSchema = z.object({
+  url: z.url(),
+});
+
+export const OpenUrlOutputSchema = z.object({
+  url: z.url(),
+  content: z.string().min(1),
+});
