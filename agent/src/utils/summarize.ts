@@ -36,9 +36,9 @@ export async function summarize(text: string) {
   const summary = normalizeSummary(rawModelOutput); // validates the output by zod.
   return SummarizeOutputSchema.parse({ summary });
 }
-
+//This function limits the text length.
 function clip(s: string, max: number) {
-  return s.length > max ? s.slice(0, max) : s;
+  return s.length > max ? s.slice(0, max) : s; //Checks whether the text is longer than the maximum.
 }
 
 function normalizeSummary(s: string) {
