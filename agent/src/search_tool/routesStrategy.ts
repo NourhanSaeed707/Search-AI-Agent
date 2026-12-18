@@ -1,3 +1,8 @@
+//This file is to decide whether the user's question should be answered directly by the LLM or whether the agent need to search the web first.
+//For example:
+//- "What is Node.js?" → direct (the LLM can answer using its knowledge).
+//- "What is the latest Node.js version in 2026?" → web (needs updated information).
+//- "Compare Node.js and NestJS" → web (requires comparison).
 import { RunnableLambda } from "@langchain/core/runnables";
 import { SearchInputSchema } from "../utils/schemas";
 
