@@ -8,7 +8,7 @@ export async function summarize(text: string) {
   const clipped = clip(raw, 4000); // This to have only 4000 characters from article.
   const model = getChatModel({ temperature: 0.2 }); //Temperature controls how random or creative the model's responses can be.(0.2:Low randomness)
   //Send message to LLM
-  const res = await model.invoke([
+  const res = await model.invoke([ // send message to the model and waits for its response.
     //Represent instructions that tell the LLM how it should behave.
     new SystemMessage(
       [
