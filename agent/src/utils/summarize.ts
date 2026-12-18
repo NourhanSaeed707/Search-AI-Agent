@@ -33,7 +33,7 @@ export async function summarize(text: string) {
   //Extract the LLM response.
   const rawModelOutput =
     typeof res.content === "string" ? res.content : String(res.content);
-  const summary = normalizeSummary(rawModelOutput);
+  const summary = normalizeSummary(rawModelOutput); // validates the output by zod.
   return SummarizeOutputSchema.parse({ summary });
 }
 
