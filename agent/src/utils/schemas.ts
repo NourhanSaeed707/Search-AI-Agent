@@ -10,10 +10,12 @@ export const WebSearchResultsSchema = z.array(WebSearchResultSchema).max(10);
 //This line creates a TypeScript type automatically from your Zod schema.
 export type WebSearchResult = z.infer<typeof WebSearchResultsSchema>;
 
+// This defines what our openUrl tool expects to receive. it expect an object containing one property {url: "https://example.com"} this URL must be valid
 export const OpenUrlInputSchema = z.object({
   url: z.url(),
 });
 
+// This defines what our openUrl tool must return.
 export const OpenUrlOutputSchema = z.object({
   url: z.url(),
   content: z.string().min(1),
