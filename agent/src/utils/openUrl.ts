@@ -51,6 +51,7 @@ export async function openUrl(url: string) {
   const cleaned = collapseWhitespace(text);
 //Limit the content, keeps only the first 8,000 characters.Because webpages can be extremely long,We don't want to send unlimited content to the LLM because it consumes tokens and increases cost.
   const capped = cleaned.slice(0, 8000);
+//This creates the final object and validates it against OpenUrlOutputSchema. If the output doesn't match the schema, Zod throws an error.
   return OpenUrlOutputSchema.parse({
     url: normalized,
     content: capped,
@@ -77,7 +78,7 @@ async function safeText(res: Response) {
     return "<no body>";
   }
 }
-
+//This function removes unnecessary whitespace from text.
 function collapseWhitespace(s: string) {
   return s.replace(/\s+/g, "").trim();
 }
