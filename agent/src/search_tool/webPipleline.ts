@@ -24,19 +24,49 @@ export const openAndSummarizeStep = RunnableLambda.from(
       return {
         ...input,
         pageSummaries: [],
-        fallback: "no results" as const,
+        fallback: "no-results" as const,
       };
     }
+
     const extractTopResults = input.results.slice(0, setTopResults);
+
     const settledResults = await Promise.allSettled(
       extractTopResults.map(async (result: any) => {
         const opened = await openUrl(result.url);
         const summarizeContent = await summarize(opened.content);
+
         return {
           url: opened.url,
           summary: summarizeContent.summary,
         };
-      }),
+      })
     );
-  },
+
+    // status -> fulfilled
+    const settledResultsPageSummaries = settledResults
+      .filter((settledResult) => settledResult.status === "fulfilled")
+      .map((s) => s.value);
+
+    //edge case: allsetted every case fails
+    if (settledResultsPageSummaries.length === 0) {
+      const fallbackSnippetSummaries = extractTopResults
+        .map((result: any) => ({
+          url: result.url,
+          summary: String(result.snippet || result.title || "").trim(),
+        }))
+        .filter((x: any) => x.summary.length > 0);
+
+      return {
+        ...input,
+        pageSummaries: fallbackSnippetSummaries,
+        fallback: "snippets" as const,
+      };
+    }
+
+    return {
+      ...input,
+      pageSummaries: settledResultsPageSummaries,
+      fallback: "none" as const,
+    };
+  }
 );
