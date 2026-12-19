@@ -1,8 +1,11 @@
 // Top 10 engineering colleges in Egypt 2026?
 //Search web page -> visit every result page -> summarize -> return candidate, answer, sources, mode.
+//types in ui -> search the web -> visit every result page -> summarize
 
 import { RunnableLambda } from "@langchain/core/runnables";
 import { webSearch } from "../utils/webSearch";
+import { openUrl } from "../utils/openUrl";
+import { summarize } from "../utils/summarize";
 const setTopResults = 5;
 
 export const webSearchStep = RunnableLambda.from(
@@ -24,5 +27,16 @@ export const openAndSummarizeStep = RunnableLambda.from(
         fallback: "no results" as const,
       };
     }
+    const extractTopResults = input.results.slice(0, setTopResults);
+    const settledResults = await Promise.allSettled(
+      extractTopResults.map(async (result: any) => {
+        const opened = await openUrl(result.url);
+        const summarizeContent = await summarize(opened.content);
+        return {
+          url: opened.url,
+          summary: summarizeContent.summary,
+        };
+      }),
+    );
   },
 );
