@@ -14,3 +14,15 @@ export const webSearchStep = RunnableLambda.from(
     };
   },
 );
+
+export const openAndSummarizeStep = RunnableLambda.from(
+  async (input: { q: string; mode: "web" | "direct"; results: any[] }) => {
+    if (!Array.isArray(input.results) || input.results.length === 0) {
+      return {
+        ...input,
+        pageSummaries: [],
+        fallback: "no results" as const,
+      };
+    }
+  },
+);
