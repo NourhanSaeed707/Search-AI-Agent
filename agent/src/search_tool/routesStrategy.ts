@@ -6,11 +6,12 @@
 import { RunnableLambda } from "@langchain/core/runnables";
 import { SearchInputSchema } from "../utils/schemas";
 
-export function routeStrategy(q: string): "web" | "direct" {
+export function routeStrategy(q: string): "web" | "direct" { // q: user's question
+  //convert everything in question low case and remove unnecessary spaces from beginning and end.
   const trimedQuery = q.toLowerCase().trim();
-
+ // check if the question is long if it's more than 70 characters it return true we assumes long questions might need web search
   const isLongQuery = trimedQuery.length > 70;
-
+  // This Regex checks whether the question contains a year between 2024 and 2039.
   const recentYearRegex = /\b20(2[4-9]|3[0-9])\b/.test(trimedQuery);
 
   // this patterns can change based on the tool that u r creating
@@ -41,7 +42,7 @@ export function routeStrategy(q: string): "web" | "direct" {
 
     /\bnear\s+me|nearby\b/u,
   ];
-
+// checks whether at least ONE pattern matches the question.
   const isQueryPresentInPatterns = patterns.some((pattern) =>
     pattern.test(trimedQuery)
   );
