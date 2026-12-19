@@ -76,6 +76,8 @@ export const openAndSummarizeStep = RunnableLambda.from(
   }
 );
 
+//ComposeStep: is the final step in your pipeline. Its job is to take the page summaries (or answer directly if there are no summaries), 
+// ask the LLM to generate the final answer, and return the result.
 export const ComposeStep = RunnableLambda.from(
   async (input: {
     q: string;
