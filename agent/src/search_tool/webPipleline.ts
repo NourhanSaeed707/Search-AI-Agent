@@ -6,8 +6,10 @@ import { RunnableLambda } from "@langchain/core/runnables";
 import { webSearch } from "../utils/webSearch";
 import { openUrl } from "../utils/openUrl";
 import { summarize } from "../utils/summarize";
+import { HumanMessage, SystemMessage } from "@langchain/core/messages";
 const setTopResults = 5;
 
+//Search the internet using the user's question.
 export const webSearchStep = RunnableLambda.from(
   async (input: { q: string; mode: "web" | "direct" }) => {
     const results = await webSearch(input.q);
@@ -67,6 +69,71 @@ export const openAndSummarizeStep = RunnableLambda.from(
       ...input,
       pageSummaries: settledResultsPageSummaries,
       fallback: "none" as const,
+    };
+  }
+);
+
+export const ComposeStep = RunnableLambda.from(
+  async (input: {
+    q: string;
+    pageSummaries: Array<{ url: string; summary: string }>;
+    mode: "web" | "direct";
+    fallback: "no-results" | "snippets" | "none";
+  }): Promise<candidate> => {
+    const model = getChatModel({ temperature: 0.2 });
+
+    if (!input.pageSummaries || input.pageSummaries.length === 0) {
+      const directResponseFromModel = await model.invoke([
+        new SystemMessage(
+          [
+            "You answer briefly and clearly for beginners",
+            "If unsure, say so",
+          ].join("\n")
+        ),
+        new HumanMessage(input.q),
+      ]);
+
+      const directAns = (
+        typeof directResponseFromModel.content === "string"
+          ? directResponseFromModel.content
+          : String(directResponseFromModel.content)
+      ).trim();
+
+      return {
+        answer: directAns,
+        sources: [],
+        mode: "direct",
+      };
+    }
+
+    const res = await model.invoke([
+      new SystemMessage(
+        [
+          "You concisely answer questions using provided page summaries",
+          "Rules:",
+          "- Be accurate and netral",
+          "- 5-8 sentences max",
+          "- Use only the provided summaries; do not invent new facts",
+        ].join("\n")
+      ),
+      new HumanMessage(
+        [
+          `Question: ${input.q}`,
+          "Summaries:",
+          JSON.stringify(input.pageSummaries, null, 2),
+        ].join("\n")
+      ),
+    ]);
+
+    const finalAns =
+      typeof res.content === "string" ? res.content : String(res.content);
+
+    const extractSources = input.pageSummaries.map((x) => x.url);
+
+    return {
+      answer: finalAns,
+      sources: extractSources,
+      mode: "web",
     };
   }
 );
