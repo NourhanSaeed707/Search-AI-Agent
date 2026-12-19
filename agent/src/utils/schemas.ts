@@ -32,5 +32,10 @@ export const SummarizeOutputSchema = z.object({
 export const SearchInputSchema = z.object({
   q: z.string().min(5, "Please ask a soecific query"),
 });
-
 export type SearchInput = z.infer<typeof SearchInputSchema>;
+
+export const SearchAnswerSchema = z.object({
+  answer: z.string().min(1),
+  sources: z.array(z.url()).default([]),
+});
+export type SearchAnswer = z.infer<typeof SearchAnswerSchema>;
