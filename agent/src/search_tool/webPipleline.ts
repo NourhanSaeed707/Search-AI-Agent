@@ -137,3 +137,9 @@ export const ComposeStep = RunnableLambda.from(
     };
   }
 );
+
+export const webPath = RunnableSequence.from([
+  webSearchStep,
+  openAndSummarizeStep,
+  ComposeStep,
+]);
