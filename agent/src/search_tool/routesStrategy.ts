@@ -59,8 +59,9 @@ export function routeStrategy(q: string): "web" | "direct" { // q: user's questi
 // q -> string, mode : web/direct
 // {q, mode}
 
+//Converts our function into a langChain Runnable.
 export const routerStep = RunnableLambda.from(async (input: { q: string }) => {
-  const { q } = SearchInputSchema.parse(input);
+  const { q } = SearchInputSchema.parse(input); // validates the input using Zod, extracts the q property from the validated object.
 
   // decide the mode -> web, direct
   const mode = routeStrategy(q);
