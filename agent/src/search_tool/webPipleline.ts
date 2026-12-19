@@ -7,6 +7,8 @@ import { webSearch } from "../utils/webSearch";
 import { openUrl } from "../utils/openUrl";
 import { summarize } from "../utils/summarize";
 import { HumanMessage, SystemMessage } from "@langchain/core/messages";
+import { candidate } from "./types";
+import { getChatModel } from "../shared/models";
 const setTopResults = 5;
 
 //Search the internet using the user's question.
@@ -20,6 +22,7 @@ export const webSearchStep = RunnableLambda.from(
   },
 );
 
+//Open the search result pages and summarize their content.
 export const openAndSummarizeStep = RunnableLambda.from(
   async (input: { q: string; mode: "web" | "direct"; results: any[] }) => {
     if (!Array.isArray(input.results) || input.results.length === 0) {
