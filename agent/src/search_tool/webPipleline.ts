@@ -2,7 +2,7 @@
 //Search web page -> visit every result page -> summarize -> return candidate, answer, sources, mode.
 //types in ui -> search the web -> visit every result page -> summarize
 
-import { RunnableLambda } from "@langchain/core/runnables";
+import { RunnableLambda, RunnableSequence } from "@langchain/core/runnables";
 import { webSearch } from "../utils/webSearch";
 import { openUrl } from "../utils/openUrl";
 import { summarize } from "../utils/summarize";
