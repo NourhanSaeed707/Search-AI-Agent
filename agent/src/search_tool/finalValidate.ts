@@ -55,12 +55,12 @@ async function repairSearchAns(
       ].join("\n\n")
     ),
   ]);
-
+//Extract the response, Makes sure the LLM response is converted into a string.
   const text =
     typeof response.content === "string"
       ? response.content
       : String(response.content);
-
+//Extracts the JSON object from the LLM response.
   const json = extractJson(text);
 
   return {
@@ -68,7 +68,7 @@ async function repairSearchAns(
     sources: Array.isArray(json?.sources) ? json?.sources?.map(String) : [],
   };
 }
-
+//extracts JSON from a text string and converts it into a JavaScript object.
 function extractJson(input: string) {
   const start = input.indexOf("{");
   const end = input.indexOf("}");
