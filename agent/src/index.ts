@@ -15,7 +15,7 @@ app.use(
 app.use(express.json());
 app.use("/search", searchRouter);
 
-const port = Number(process.env.PORT ?? 5000);
+const port = Number(process.env.PORT ?? 5174);
 app.listen(port, () => {
   console.log(`server is now running on port ${port}`);
 });
