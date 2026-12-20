@@ -22,7 +22,7 @@ export const directPath = RunnableLambda.from(
       // Contains the user's actual answer
       new HumanMessage(input.q),
     ]);
-
+// Extract AI answer
     const directAns = (
       typeof res.content === "string" ? res.content : String(res.content)
     ).trim();
