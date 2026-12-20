@@ -1,3 +1,4 @@
+//This file creates and starts your Express backend server.
 import "dotenv/config";
 import express from "express";
 import cors from "cors";
@@ -12,7 +13,6 @@ app.use(
 );
 
 app.use(express.json());
-
 app.use("/search", searchRouter);
 
 const port = Number(process.env.PORT ?? 5174);
