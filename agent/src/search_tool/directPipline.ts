@@ -7,18 +7,19 @@ import { candidate } from "./types";
 import { getChatModel } from "../shared/models";
 import { HumanMessage, SystemMessage } from "@langchain/core/messages";
 
-
 export const directPath = RunnableLambda.from(
-  async (input: { q: string; mode: "web" | "direct" }): Promise<candidate> => {
-    const model = getChatModel({ temperature: 0.2 });
-
+  async (input: { q: string; mode: "web" | "direct" }): Promise<candidate> => { // q: user's question
+    const model = getChatModel({ temperature: 0.2 });//temperature: 0.2 means we want relatively predictable and focused answers rather than highly creative ones.
+    //Send question to the model
     const res = await model.invoke([
+      // Gives the AI instructions about how to behave.
       new SystemMessage(
         [
           "You answer briefly and clearly for beginners",
           "If unsure, say so",
-        ].join("\n")
+        ].join("\n"),
       ),
+      // Contains the user's actual answer
       new HumanMessage(input.q),
     ]);
 
@@ -31,5 +32,16 @@ export const directPath = RunnableLambda.from(
       sources: [],
       mode: "direct",
     };
-  }
+  },
 );
+//User's question
+//      ↓
+//Get the LLM model
+//      ↓
+//Send instructions + user's question
+//      ↓
+//LLM generates an answer
+//      ↓
+// Extract the answer
+//      ↓
+// Return answer + empty sources + direct mode
